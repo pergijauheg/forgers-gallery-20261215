@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forger's Gallery — 6 paintings, 36 fakes to expose</title>
+<style>
+  :root {
+    --wall: #241a2e;
+    --wall-2: #171020;
+    --gold: #f2c14e;
+    --gold-dim: #b98a34;
+    --cream: #f3ead8;
+    --muted: #c9b8d9;
+    --red: #e04a3a;
+    --panel: #2e2138;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(1200px 620px at 50% -10%, #3d2a52 0%, var(--wall) 55%, var(--wall-2) 100%);
+    color: var(--cream);
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 10px 14px 12px;
+    overflow-x: hidden;
+  }
+  header {
+    width: min(1260px, 100%);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    padding: 2px 2px 8px;
+  }
+  .brand h1 {
+    font-size: clamp(21px, 3vw, 32px); letter-spacing: 0.14em; font-weight: 700;
+    color: var(--gold); text-transform: uppercase; line-height: 1.05;
+    text-shadow: 0 2px 14px rgba(242, 193, 78, 0.25);
+  }
+  .brand p { color: var(--muted); font-style: italic; font-size: 14px; margin-top: 2px; }
+  .hud { display: flex; gap: 10px; align-items: stretch; }
+  .hud-box {
+    background: rgba(23, 16, 32, 0.72); border: 1px solid rgba(242, 193, 78, 0.45);
+    border-radius: 8px; padding: 5px 14px; text-align: center; min-width: 104px;
+  }
+  .hud-box .label { font-size: 10px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+  .hud-box .value { font-size: 22px; font-weight: 700; color: var(--cream); line-height: 1.15; }
+  #counter { color: var(--gold); }
+  #remain { font-size: 13px; letter-spacing: 0.18em; color: #ffb59d; font-weight: 700; }
+  #remain.done { color: #8fe3a8; }
+  #timer.low { color: var(--red); }
+  #streak { font-size: 13px; color: #ffb59d; letter-spacing: 0.1em; min-height: 17px; }
+
+  #stage { width: min(1260px, 100%); }
+  .plaque {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 0 4px 6px;
+  }
+  #painting-title { font-size: clamp(17px, 2.2vw, 23px); letter-spacing: 0.06em; }
+  #painting-artist { color: var(--muted); font-style: italic; font-size: 14px; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  figure.frame {
+    background: linear-gradient(160deg, #8a6428, #5f4318 45%, #8a6428);
+    padding: 9px; border-radius: 6px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 226, 160, 0.35);
+  }
+  figure.frame canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 600 / 360;
+    background: #101018; cursor: crosshair; border-radius: 2px;
+  }
+  figure.frame figcaption {
+    text-align: center; padding: 6px 0 1px; font-size: 12.5px;
+    letter-spacing: 0.3em; text-transform: uppercase; color: #ffe9b8;
+  }
+  .controls {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 2px 2px;
+  }
+  button.action {
+    font-family: inherit; font-size: 13.5px; letter-spacing: 0.12em; font-weight: 700;
+    color: #2a1c08; background: linear-gradient(180deg, #ffd98c, var(--gold));
+    border: 1px solid var(--gold-dim); border-radius: 7px; padding: 8px 16px; cursor: pointer;
+  }
+  button.action:hover:not(:disabled) { filter: brightness(1.08); }
+  button.action:disabled { opacity: 0.45; cursor: default; }
+  button.ghost {
+    background: rgba(23, 16, 32, 0.72); color: var(--cream);
+    border: 1px solid rgba(242, 193, 78, 0.45);
+  }
+  #message { color: var(--muted); font-style: italic; font-size: 15px; flex: 1; min-width: 240px; }
+  .keys { color: #8d7aa8; font-size: 12px; letter-spacing: 0.04em; padding: 4px 2px 0; }
+
+  #strip {
+    width: min(1260px, 100%); display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 10px; padding-top: 10px;
+  }
+  .chip {
+    font-family: inherit; background: var(--panel); color: var(--cream);
+    border: 2px solid rgba(242, 193, 78, 0.25); border-radius: 8px;
+    padding: 5px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; gap: 3px; align-items: center;
+  }
+  .chip canvas { width: 100%; height: auto; aspect-ratio: 150 / 90; border-radius: 4px; display: block; }
+  .chip-label { font-size: 12.5px; letter-spacing: 0.05em; line-height: 1.1; }
+  .chip-state { font-size: 11px; letter-spacing: 0.16em; color: var(--muted); }
+  .chip.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35), 0 8px 20px rgba(0,0,0,0.45); }
+  .chip.cleared .chip-state { color: #8fe3a8; }
+  .chip.locked { opacity: 0.55; }
+  .chip.locked canvas { filter: grayscale(0.85) brightness(0.75); }
+
+  #gallery { width: min(1260px, 100%); text-align: center; }
+  #gallery h2 { font-size: clamp(22px, 3vw, 32px); letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
+  #gallery-score { color: var(--muted); font-style: italic; font-size: 16px; padding: 6px 0 14px; }
+  #gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gallery-card {
+    background: linear-gradient(160deg, #8a6428, #5f4318 45%, #8a6428);
+    padding: 8px; border-radius: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+  }
+  .gallery-card canvas { width: 100%; height: auto; aspect-ratio: 300 / 180; display: block; border-radius: 2px; }
+  .gallery-card figcaption {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 2px 1px; font-size: 14px; color: #ffe9b8;
+  }
+  .stamp {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; padding: 3px 8px;
+    border: 2px solid currentColor; border-radius: 4px; transform: rotate(-2deg);
+    white-space: nowrap;
+  }
+  .stamp.exposed { color: #8fe3a8; }
+  .stamp.authentic { color: #ffb59d; }
+  #again-btn { margin-top: 16px; }
+  @media (max-width: 860px) {
+    .panels { grid-template-columns: 1fr; }
+    #strip { grid-template-columns: repeat(3, 1fr); }
+    #gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>The Forger's Gallery</h1>
+    <p>Night curator vs. the copyist — 6 paintings, 36 fakes to expose</p>
+  </div>
+  <div class="hud">
+    <div class="hud-box">
+      <div class="label">Forgeries</div>
+      <div class="value" id="counter">0 / 6 FOUND</div>
+      <div id="remain">6 REMAIN</div>
+    </div>
+    <div class="hud-box">
+      <div class="label">Night watch</div>
+      <div class="value" id="timer">3:00</div>
+      <div id="streak">STREAK —</div>
+    </div>
+    <div class="hud-box">
+      <div class="label">Score</div>
+      <div class="value" id="score">0</div>
+      <div class="label">points</div>
+    </div>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="plaque">
+    <div id="painting-title">I. Harbor at Dawn</div>
+    <div id="painting-artist">after M. Vane, 1911</div>
+  </div>
+  <div class="panels">
+    <figure class="frame">
+      <canvas id="panel-left" width="600" height="360"></canvas>
+      <figcaption>The Original</figcaption>
+    </figure>
+    <figure class="frame">
+      <canvas id="panel-right" width="600" height="360"></canvas>
+      <figcaption>The Suspect Copy</figcaption>
+    </figure>
+  </div>
+  <div class="controls">
+    <button class="action" id="hint-btn" type="button">HINT LANTERN (3)</button>
+    <button class="action ghost" id="restart-btn" type="button">REHANG (R)</button>
+    <button class="action ghost" id="mute-btn" type="button">SOUND ON</button>
+    <button class="action" id="next-btn" type="button" hidden>NEXT PAINTING →</button>
+    <p id="message">Two canvases, one is lying. Click every spot where the copy betrays itself.</p>
+  </div>
+  <p class="keys">Click either painting to accuse a spot · wrong clicks cost 5 seconds · H hint lantern · arrows + Enter aim the loupe · Tab switches canvas · 1–6 open unlocked paintings · M mute</p>
+</main>
+
+<section id="gallery" hidden>
+  <h2>The Gallery, Authenticated</h2>
+  <p id="gallery-score"></p>
+  <div id="gallery-grid"></div>
+  <button class="action" id="again-btn" type="button">CURATE ANOTHER NIGHT</button>
+</section>
+
+<nav id="strip" aria-label="Paintings in the gallery"></nav>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
