@@ -495,7 +495,7 @@ export const PAINTINGS = [
       [372, 221, 36, 'a carriage window went dark'],
       [96, 224, 36, 'the signal turned green'],
       [150, 200, 36, 'the station clock moved'],
-      [258, 262, 42, 'the suitcases are missing'],
+      [252, 258, 42, 'the suitcases are missing'],
       [482, 224, 34, 'the engine number changed'],
     ],
   },
